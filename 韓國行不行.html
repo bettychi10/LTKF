@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>韓國行不行 ✿ 2027 首爾 5 人行</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFFBF7',
+            creamDark: '#F5EDE4',
+            blush: '#FCEBEF',
+            blushMid: '#F8DCE1',
+            roseDust: '#E59AA8',
+            roseDark: '#C86D80',
+            matcha: '#D4E4D4',
+            matchaDark: '#5B825B',
+            cocoa: '#5A4949',
+            cocoaLight: '#8C7676',
+            tiger: '#D97706',
+            tigerBg: '#FEF3C7',
+            ci: '#6D5CAE',
+            ciBg: '#EDE9F8',
+            naver: '#03C75A',
+            naverDark: '#02B150',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 10px 26px -8px rgba(229, 154, 168, 0.28), 0 4px 12px -4px rgba(90, 73, 73, 0.05)',
+            'card': '0 4px 16px -2px rgba(90, 73, 73, 0.06)',
+            'nav': '0 -4px 20px rgba(90, 73, 73, 0.08)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 全面防溢出與盒模型重置 */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      background-color: #FFFBF7;
+      color: #5A4949;
+      font-family: 'Noto Sans TC', sans-serif;
+      background-image: radial-gradient(#F8DCE1 1.25px, transparent 1.25px);
+      background-size: 22px 22px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* 時間軸圓形打卡節點 */
+    .timeline-check:checked + .timeline-node {
+      background-color: #E59AA8;
+      border-color: #C86D80;
+      color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(252, 235, 239, 0.9);
+    }
+    .timeline-check:checked + .timeline-node i {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* 準備與購物清單勾選框 */
+    .matcha-check:checked + .matcha-box {
+      background-color: #D4E4D4;
+      border-color: #5B825B;
+    }
+    .matcha-check:checked + .matcha-box i {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* 分頁切換動畫 */
+    .tab-panel { display: none; animation: fadeUp 0.22s ease-out; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    #toast { transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+  </style>
+</head>
+<body class="min-h-screen pb-24 md:pb-12">
+
+  <!-- Toast 提示訊息 -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-4 max-w-[92vw]">
+    <div class="bg-cocoa text-cream px-4 py-2.5 rounded-full shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2 whitespace-nowrap">
+      <i id="toast-icon" class="fa-solid fa-circle-check text-matcha"></i>
+      <span id="toast-msg">已儲存</span>
+    </div>
+  </div>
+
+  <!-- 頂部標題與電腦版導覽列 -->
+  <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-blushMid w-full">
+    <div class="max-w-5xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2 min-w-0">
+      <button onclick="switchTab('home')" class="flex items-center gap-2.5 text-left min-w-0 shrink">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-br from-blushMid to-roseDust flex items-center justify-center text-white shadow-sm text-base shrink-0">
+          ✿
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-cocoa leading-tight truncate">韓國行不行 ✿</h1>
+          <p class="text-[10px] sm:text-[11px] text-cocoaLight font-medium truncate">2027/01/09(六) ~ 01/15(五) • 5人首爾行</p>
+        </div>
+      </button>
+
+      <!-- Desktop 5 Tabs -->
+      <nav class="hidden md:flex items-center gap-1 bg-blush p-1 rounded-2xl border border-blushMid shrink-0">
+        <button onclick="switchTab('home')" data-tab="home" class="nav-desktop px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all bg-white text-cocoa shadow-sm whitespace-nowrap">
+          <i class="fa-solid fa-house mr-1 text-roseDust"></i>首頁資訊
+        </button>
+        <button onclick="switchTab('itinerary')" data-tab="itinerary" class="nav-desktop px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all text-cocoaLight hover:text-cocoa whitespace-nowrap">
+          <i class="fa-solid fa-timeline mr-1"></i>每日行程
+        </button>
+        <button onclick="switchTab('checklist')" data-tab="checklist" class="nav-desktop px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all text-cocoaLight hover:text-cocoa whitespace-nowrap">
+          <i class="fa-solid fa-suitcase-rolling mr-1"></i>準備清單
+        </button>
+        <button onclick="switchTab('shopping')" data-tab="shopping" class="nav-desktop px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all text-cocoaLight hover:text-cocoa whitespace-nowrap">
+          <i class="fa-solid fa-bag-shopping mr-1"></i>購物清單
+        </button>
+        <button onclick="switchTab('expense')" data-tab="expense" class="nav-desktop px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all text-cocoaLight hover:text-cocoa whitespace-nowrap">
+          <i class="fa-solid fa-calculator mr-1"></i>5人分帳
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 主要內容容器 -->
+  <main class="max-w-5xl mx-auto px-3 sm:px-4 pt-4 sm:pt-5 space-y-5 w-full overflow-x-hidden">
+
+    <!-- ==================== 分頁一：首頁資訊 ==================== -->
+    <section id="tab-home" class="tab-panel active space-y-5 w-full">
+
+      <!-- 倒數計時與總進度橫幅 -->
+      <div class="relative overflow-hidden bg-gradient-to-br from-blush via-[#FAE3E9] to-blushMid rounded-3xl p-5 sm:p-6 shadow-soft border border-white w-full">
+        <div class="absolute -right-4 -top-6 text-white/45 text-8xl pointer-events-none select-none">✿</div>
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="min-w-0">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-white/90 text-roseDark rounded-full text-xs font-bold mb-2 shadow-sm">
+              <i class="fa-regular fa-snowflake"></i> 5人冬季首爾自由行
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-cocoa mb-1">韓國行不行 ✿</h2>
+            <p class="text-xs sm:text-sm text-cocoaLight font-medium">2027/01/09(六) ~ 2027/01/15(五)</p>
+          </div>
+          <div class="bg-white/95 px-5 py-3.5 rounded-2xl text-center shadow-sm border border-white self-start sm:self-center shrink-0">
+            <p class="text-[11px] font-bold text-roseDark tracking-wider mb-0.5">距離出發倒數</p>
+            <div class="text-3xl font-bold text-cocoa leading-none">
+              <span id="countdown-days">--</span>
+              <span class="text-sm font-medium text-cocoaLight ml-0.5">天</span>
+            </div>
+          </div>
+        </div>
+        <div class="mt-4 pt-3.5 border-t border-white/75 flex items-center gap-3 min-w-0">
+          <span class="text-xs font-bold text-cocoa whitespace-nowrap shrink-0">
+            <i class="fa-solid fa-flag-checkered text-roseDark mr-1"></i>踩點總進度
+          </span>
+          <div class="flex-1 h-2.5 bg-white/80 rounded-full overflow-hidden min-w-0">
+            <div id="home-progress-bar" class="h-full bg-roseDust rounded-full transition-all duration-500" style="width: 0%;"></div>
+          </div>
+          <span id="home-progress-text" class="text-xs font-bold text-cocoa whitespace-nowrap shrink-0">0%</span>
+        </div>
+      </div>
+
+      <!-- 5 位成員標籤（可自由編輯） -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-blushMid w-full">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="text-base font-bold text-cocoa flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-blush text-roseDark flex items-center justify-center shrink-0"><i class="fa-solid fa-users"></i></span>
+            5 位同行成員
+          </h3>
+          <span class="text-[11px] text-cocoaLight"><i class="fa-solid fa-pen text-[10px] mr-1"></i>點擊名稱可自訂（同步到購物清單與分帳）</span>
+        </div>
+        <div id="member-badges-container" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+      </div>
+
+      <!-- 航班卡片（去程/回程不同色系徽章） -->
+      <div class="space-y-3 w-full">
+        <h3 class="text-base font-bold text-cocoa flex items-center gap-2 px-1">
+          <span class="w-7 h-7 rounded-xl bg-blush text-roseDark flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-plane"></i></span>
+          航班資訊（去回程不同航空公司）
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
+          <!-- 去程：台灣虎航 IT662 -->
+          <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border-2 border-amber-300/60 space-y-3 min-w-0">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="inline-flex items-center gap-1.5 bg-tigerBg text-amber-800 px-3 py-1 rounded-full text-xs font-bold border border-amber-200">
+                <i class="fa-solid fa-plane-departure"></i> 去程 · 2027/01/09 (六)
+              </span>
+              <span class="bg-amber-500 text-white px-3 py-1 rounded-xl text-xs font-bold shadow-sm">
+                台灣虎航 IT662
+              </span>
+            </div>
+
+            <div class="flex items-center justify-between bg-cream rounded-2xl p-3 border border-amber-100 gap-2">
+              <div class="text-center shrink-0">
+                <p class="text-lg sm:text-xl font-bold text-cocoa leading-tight">15:00</p>
+                <p class="text-[10px] text-cocoaLight">台灣時間起飛</p>
+                <p class="text-[11px] font-bold text-cocoa mt-0.5">高雄 KHH</p>
+              </div>
+              <div class="flex flex-col items-center px-1 flex-1 min-w-0">
+                <span class="text-[10px] font-bold text-tiger mb-0.5 whitespace-nowrap">2小時50分</span>
+                <div class="w-full flex items-center gap-1">
+                  <div class="h-[2px] flex-1 bg-amber-200"></div>
+                  <i class="fa-solid fa-plane text-amber-500 text-xs"></i>
+                  <div class="h-[2px] flex-1 bg-amber-200"></div>
+                </div>
+              </div>
+              <div class="text-center shrink-0">
+                <p class="text-lg sm:text-xl font-bold text-cocoa leading-tight">19:45</p>
+                <p class="text-[10px] text-cocoaLight">韓國時間落地</p>
+                <p class="text-[11px] font-bold text-cocoa mt-0.5">首爾金浦 GMP</p>
+              </div>
+            </div>
+
+            <div class="bg-tigerBg/45 border border-amber-200/70 rounded-2xl p-3.5 text-xs text-amber-950 space-y-1">
+              <p class="font-bold text-amber-800">台灣虎航 · 班次 IT662</p>
+              <ul class="space-y-1 text-[11px] list-disc list-inside leading-relaxed">
+                <li>手提行李 10kg</li>
+                <li>托運行李 20kg</li>
+                <li>不含餐食</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 回程：中華航空 CI165 -->
+          <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border-2 border-purple-300/60 space-y-3 min-w-0">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="inline-flex items-center gap-1.5 bg-ciBg text-ci px-3 py-1 rounded-full text-xs font-bold border border-purple-200">
+                <i class="fa-solid fa-plane-arrival"></i> 回程 · 2027/01/15 (五)
+              </span>
+              <span class="bg-ci text-white px-3 py-1 rounded-xl text-xs font-bold shadow-sm">
+                中華航空 CI165
+              </span>
+            </div>
+
+            <div class="flex items-center justify-between bg-cream rounded-2xl p-3 border border-purple-100 gap-2">
+              <div class="text-center shrink-0">
+                <p class="text-lg sm:text-xl font-bold text-cocoa leading-tight">12:00</p>
+                <p class="text-[10px] text-cocoaLight">韓國時間起飛</p>
+                <p class="text-[11px] font-bold text-cocoa mt-0.5">首爾仁川 ICN</p>
+              </div>
+              <div class="flex flex-col items-center px-1 flex-1 min-w-0">
+                <span class="text-[10px] font-bold text-ci mb-0.5 whitespace-nowrap">3小時15分</span>
+                <div class="w-full flex items-center gap-1">
+                  <div class="h-[2px] flex-1 bg-purple-200"></div>
+                  <i class="fa-solid fa-plane text-ci text-xs"></i>
+                  <div class="h-[2px] flex-1 bg-purple-200"></div>
+                </div>
+              </div>
+              <div class="text-center shrink-0">
+                <p class="text-lg sm:text-xl font-bold text-cocoa leading-tight">14:15</p>
+                <p class="text-[10px] text-cocoaLight">台灣時間落地</p>
+                <p class="text-[11px] font-bold text-cocoa mt-0.5">高雄 KHH</p>
+              </div>
+            </div>
+
+            <div class="bg-ciBg/45 border border-purple-200/70 rounded-2xl p-3.5 text-xs text-cocoa space-y-1">
+              <p class="font-bold text-ci">中華航空 · 班次 CI165</p>
+              <ul class="space-y-1 text-[11px] list-disc list-inside leading-relaxed">
+                <li>經濟艙（基本）</li>
+                <li>托運行李 23kg</li>
+                <li>包含餐食</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 住宿卡片 -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-blushMid space-y-3.5 w-full">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="text-base font-bold text-cocoa flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-blush text-roseDark flex items-center justify-center shrink-0"><i class="fa-solid fa-bed"></i></span>
+            Seoullo Inn
+          </h3>
+          <div class="flex items-center gap-2 bg-cream border border-blushMid rounded-full px-3 py-1">
+            <span class="text-[11px] font-bold text-cocoaLight"><i class="fa-solid fa-key text-roseDust mr-1"></i>門鎖密碼：</span>
+            <span id="door-pin-text" class="text-xs font-bold text-cocoa tracking-widest">••••</span>
+            <button type="button" onclick="toggleDoorPin()" class="text-cocoaLight hover:text-roseDark transition ml-0.5 p-0.5" title="顯示/隱藏密碼">
+              <i id="door-pin-icon" class="fa-regular fa-eye text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-cream rounded-2xl p-4 border border-creamDark space-y-3">
+          <div class="space-y-1 min-w-0">
+            <span class="inline-block text-[10px] font-bold bg-blush text-roseDark px-2 py-0.5 rounded-md">
+              <i class="fa-solid fa-passport mr-1"></i>韓文地址（填小黃卡用）
+            </span>
+            <p class="text-sm sm:text-base font-bold text-cocoa break-words">
+              서울특별시 중구 만리재로 183, 7층 (04501)
+            </p>
+          </div>
+          <hr class="border-creamDark" />
+          <div class="space-y-1 min-w-0">
+            <span class="inline-block text-[10px] font-bold bg-creamDark text-cocoaLight px-2 py-0.5 rounded-md">
+              英文地址
+            </span>
+            <p class="text-xs sm:text-sm font-medium text-cocoa break-words">
+              7F, 183, Mallijae-ro, Jung-gu, 04501 Seoul, South Korea
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button onclick="copyText('서울특별시 중구 만리재로 183, 7층 (04501)', '已複製韓文地址（小黃卡用）！')" class="bg-roseDust hover:bg-roseDark text-white text-xs font-bold py-2 px-3.5 rounded-xl transition flex items-center gap-1.5 active:scale-95">
+              <i class="fa-regular fa-copy"></i> 複製韓文地址
+            </button>
+            <button onclick="copyText('7F, 183, Mallijae-ro, Jung-gu, 04501 Seoul, South Korea', '已複製英文地址！')" class="bg-white hover:bg-blush text-cocoa border border-blushMid text-xs font-bold py-2 px-3.5 rounded-xl transition flex items-center gap-1.5 active:scale-95">
+              <i class="fa-regular fa-copy"></i> 複製英文地址
+            </button>
+            <a href="https://map.naver.com/p/search/서울특별시%20중구%20만리재로%20183" target="_blank" rel="noopener" class="bg-naver hover:bg-naverDark text-white text-xs font-bold py-2 px-3.5 rounded-xl transition flex items-center gap-1.5 active:scale-95 shadow-sm">
+              <i class="fa-solid fa-map-pin"></i> Naver Map
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 關於錢 & 匯率換算 & 網路 -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-blushMid space-y-3 w-full">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-bold text-cocoa flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-blush text-roseDark flex items-center justify-center shrink-0"><i class="fa-solid fa-coins"></i></span>
+            關於錢 &amp; 網路
+          </h3>
+          <div class="flex items-center gap-1.5 text-[11px] font-bold text-cocoa bg-cream border border-blushMid px-2.5 py-1 rounded-xl">
+            <span>1,000 KRW ≈</span>
+            <input id="home-rate-input" type="number" step="0.1" min="1" value="24.7" onchange="syncRate(this.value)" class="w-12 bg-transparent border-b border-roseDust text-center font-bold text-roseDark outline-none" />
+            <span>TWD</span>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-r from-blush/70 to-cream rounded-2xl p-3.5 border border-blushMid grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="relative min-w-0">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[11px] font-bold text-cocoaLight">₩ KRW</span>
+            <input id="home-conv-krw" type="number" placeholder="輸入韓幣 (例: 1000)" oninput="homeConvert('krw')" class="w-full bg-white border border-blushMid rounded-xl pl-16 pr-3 py-2 text-sm font-bold text-cocoa outline-none focus:border-roseDust" />
+          </div>
+          <div class="relative min-w-0">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[11px] font-bold text-cocoaLight">$ TWD</span>
+            <input id="home-conv-twd" type="number" placeholder="約台幣 (例: 24.7)" oninput="homeConvert('twd')" class="w-full bg-white border border-blushMid rounded-xl pl-16 pr-3 py-2 text-sm font-bold text-cocoa outline-none focus:border-roseDust" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs leading-relaxed text-cocoa">
+          <div class="bg-cream rounded-2xl p-4 border border-creamDark space-y-1.5 min-w-0">
+            <p class="font-bold text-roseDark">☆ 參考匯率（2026/12/18）：1,000 KRW ≈ 24.7 TWD</p>
+            <p><strong>換錢：</strong>看匯率，建議在台灣先換「<strong>台幣 1,000</strong>」的韓幣。</p>
+            <p>(1) 若刷卡會爆炸，建議多帶台幣；<br>(2) 若全程都可刷卡，帶 <strong>3,000~5,000 台幣</strong>就夠用；信用卡額度不夠可溢繳。</p>
+            <p><strong>台幣現金：</strong>到韓國現金不夠時再用台幣換韓幣；刷卡前看回饋。</p>
+            <p><strong>簽帳金融卡：</strong>記得開通「<strong>海外消費</strong>」、「<strong>國外 ATM 功能</strong>」。</p>
+          </div>
+          <div class="bg-cream rounded-2xl p-4 border border-creamDark space-y-1.5 min-w-0">
+            <p><strong>其他付款：</strong>LINE Pay（CU、新世界百貨）、台灣 Pay 蠻多地方都可。</p>
+            <p><strong>現金使用時機：</strong>加值、小吃攤（<strong>紫菜冬粉卷!!</strong>）、市場。</p>
+            <p class="text-roseDark font-bold">★ 刷卡會有手續費，到時候算錢記得喔！</p>
+            <hr class="border-creamDark my-2" />
+            <p class="font-bold text-cocoa"><i class="fa-solid fa-wifi text-roseDust mr-1"></i>網路</p>
+            <p><strong>iPhone 組：</strong>7-11 eSIM（七天吃到飽、買一送一、599 元 / 一人約 300 元）</p>
+            <p><strong>安卓組：</strong>自己找加油 💪</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 張交通卡比較 -->
+      <!-- 已依需求移除交通卡比較區塊 -->
+
+      <!-- APP / 超商 / 飛航規定 -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-blushMid space-y-3.5 text-xs leading-relaxed w-full">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-cream rounded-2xl p-4 border border-creamDark space-y-2">
+            <p class="font-bold text-cocoa"><i class="fa-solid fa-mobile-screen text-roseDust mr-1"></i>APP 下載</p>
+            <div class="flex flex-wrap gap-1.5 font-bold">
+              <span class="bg-white border border-blushMid px-2.5 py-1 rounded-xl">Naver Map</span>
+              <span class="bg-white border border-blushMid px-2.5 py-1 rounded-xl">Klook</span>
+              <span class="bg-white border border-blushMid px-2.5 py-1 rounded-xl">KKday</span>
+              <span class="bg-white border border-blushMid px-2.5 py-1 rounded-xl">Papago</span>
+              <span class="bg-white border border-blushMid px-2.5 py-1 rounded-xl">kuil kuli</span>
+            </div>
+          </div>
+          <div class="bg-cream rounded-2xl p-4 border border-creamDark space-y-2">
+            <p class="font-bold text-cocoa"><i class="fa-solid fa-store text-roseDust mr-1"></i>超商</p>
+            <div class="flex flex-wrap gap-1.5 font-bold">
+              <span class="bg-blush text-roseDark px-3 py-1 rounded-xl">CU</span>
+              <span class="bg-blush text-roseDark px-3 py-1 rounded-xl">GS25</span>
+              <span class="bg-blush text-roseDark px-3 py-1 rounded-xl">7-11</span>
+              <span class="bg-blush text-roseDark px-3 py-1 rounded-xl">emart24</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-tigerBg/60 rounded-2xl p-4 border-2 border-amber-200 space-y-1.5 text-amber-950">
+          <p class="font-bold text-amber-900 text-sm"><i class="fa-solid fa-bolt text-amber-600 mr-1"></i>行動電源與無線離子夾飛航規定</p>
+          <ol class="list-decimal list-inside space-y-1">
+            <li><strong>無線離子夾不能上飛機</strong>（電池無法拔出就不行）</li>
+            <li>行動電源只能放<strong>隨身行李、全程禁用</strong>，要用<strong>絕緣膠帶貼著充電孔</strong>（不要遮到規格的字），要能看到瓦時(Wh)，每顆不可超過 <strong>20,000mAh（100Wh 以下）</strong>，最多 2 顆</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="text-center pt-1 pb-2 space-y-1">
+        <p class="text-[11px] text-cocoaLight">所有勾選、備註、新增項目與記帳皆自動儲存於 localStorage</p>
+        <button onclick="openResetModal()" class="text-[11px] text-cocoaLight/80 hover:text-roseDark underline transition">重置全部資料回預設原檔</button>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁二：每日行程（淡粉色垂直時間軸） ==================== -->
+    <section id="tab-itinerary" class="tab-panel space-y-4 w-full">
+      <div id="day-selector" class="flex flex-wrap items-center gap-2 w-full"></div>
+
+      <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-blushMid space-y-3 w-full">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="min-w-0 flex-1">
+            <span id="current-day-badge" class="inline-block text-[11px] font-bold bg-blush text-roseDark px-2.5 py-0.5 rounded-full mb-1">Day 1 (01/09)</span>
+            <h2 id="current-day-area" class="text-base sm:text-lg font-bold text-cocoa break-words">主區域</h2>
+          </div>
+          <button onclick="openAddItineraryModal()" class="bg-roseDust hover:bg-roseDark text-white text-xs font-bold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 shrink-0 shadow-sm active:scale-95">
+            <i class="fa-solid fa-plus"></i> 新增行程
+          </button>
+        </div>
+
+        <!-- Day 6 專屬醒目提醒橫幅 -->
+        <div id="day-reminder-banner" class="hidden bg-gradient-to-r from-[#FEEAD8] to-[#FCEBEF] border-2 border-[#F5C59A] rounded-2xl px-4 py-3 text-xs sm:text-sm font-bold text-[#8A4B1B] flex items-center gap-2.5 shadow-sm">
+          <i class="fa-solid fa-bell text-amber-500 text-base shrink-0"></i>
+          <span id="day-reminder-text" class="leading-relaxed"></span>
+        </div>
+
+        <div class="space-y-1.5 pt-1">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span class="text-cocoaLight">我們去過了！</span>
+            <span id="day-progress-text" class="text-roseDark">0 / 0</span>
+          </div>
+          <div class="h-2.5 bg-creamDark rounded-full overflow-hidden">
+            <div id="day-progress-bar" class="h-full bg-roseDust rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 淡粉色垂直時間軸容器 -->
+      <div class="relative pl-1 sm:pl-2 w-full">
+        <div class="absolute left-[18px] sm:left-[22px] top-4 bottom-4 w-[3px] bg-gradient-to-b from-blushMid via-roseDust/65 to-blushMid rounded-full"></div>
+        <div id="itinerary-list" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁三：準備清單 ==================== -->
+    <section id="tab-checklist" class="tab-panel space-y-4 w-full">
+      <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-blushMid space-y-3 w-full">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="min-w-0">
+            <h2 class="text-lg font-bold text-cocoa">準備清單（5 人獨立勾選表）🧳</h2>
+            <p class="text-[11px] sm:text-xs text-cocoaLight">*拖鞋地滑不要帶鞋底磨平的；*暖暖包等可去韓國再買但要撐到買之前</p>
+          </div>
+          <div class="text-right shrink-0">
+            <span id="checklist-total-pct" class="text-2xl font-bold text-matchaDark">0%</span>
+            <p id="checklist-total-count" class="text-[11px] text-cocoaLight">0/0 完成</p>
+          </div>
+        </div>
+
+        <!-- 5 位成員獨立分頁標籤 -->
+        <div id="checklist-owner-tabs" class="flex flex-wrap gap-1.5 w-full pt-1"></div>
+
+        <div class="space-y-1">
+          <div class="flex items-center justify-between text-[11px] font-bold">
+            <span id="checklist-owner-label" class="text-cocoaLight">目前的準備進度</span>
+            <span id="checklist-owner-pct-small" class="text-matchaDark">0%</span>
+          </div>
+          <div class="h-2.5 bg-creamDark rounded-full overflow-hidden">
+            <div id="checklist-total-bar" class="h-full bg-matchaDark rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <form onsubmit="addChecklistItem(event)" class="pt-3 border-t border-creamDark flex flex-wrap gap-2 w-full">
+          <select id="new-check-category" class="bg-cream border border-blushMid rounded-xl px-3 py-2 text-xs font-bold text-cocoa outline-none focus:border-roseDust shrink-0">
+            <option value="必備">必備</option>
+            <option value="住宿類">住宿類</option>
+            <option value="行走類">行走類</option>
+            <option value="保暖類">保暖類</option>
+            <option value="其他">其他</option>
+          </select>
+          <input id="new-check-text" type="text" placeholder="新增準備物品到目前成員..." required class="flex-1 min-w-[140px] bg-cream border border-blushMid rounded-xl px-3.5 py-2 text-sm text-cocoa outline-none focus:border-roseDust" />
+          <button type="submit" class="bg-roseDust hover:bg-roseDark text-white font-bold text-xs px-4 py-2 rounded-xl transition shrink-0 active:scale-95">
+            新增
+          </button>
+        </form>
+      </div>
+
+      <div id="checklist-categories" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== 分頁四：購物清單（6 份獨立清單） ==================== -->
+    <section id="tab-shopping" class="tab-panel space-y-4 w-full">
+      <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-blushMid space-y-4 w-full">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="min-w-0">
+            <h2 class="text-lg font-bold text-cocoa">購物清單 🛍️</h2>
+            <p class="text-xs text-cocoaLight">共 6 份獨立清單（共用要買的 + 5 位成員），支援網址、照片與自訂類別</p>
+          </div>
+          <button type="button" onclick="openShopModal()" class="bg-roseDust hover:bg-roseDark text-white text-xs font-bold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 shrink-0 shadow-sm active:scale-95">
+            <i class="fa-solid fa-plus"></i> 新增商品
+          </button>
+        </div>
+
+        <div id="shop-owner-tabs" class="flex flex-wrap gap-1.5 w-full"></div>
+
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span id="shop-progress-label" class="text-cocoaLight">目前進度</span>
+            <span id="shop-progress-text" class="text-roseDark">0 / 0 已買到</span>
+          </div>
+          <div class="h-2.5 bg-creamDark rounded-full overflow-hidden">
+            <div id="shop-progress-bar" class="h-full bg-roseDust rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-creamDark space-y-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-[11px] font-bold text-cocoaLight">類別篩選：</span>
+            <div class="flex items-center gap-3">
+              <button type="button" onclick="toggleAddCategoryBox()" class="text-[11px] font-bold text-roseDark hover:underline flex items-center gap-1">
+                <i class="fa-solid fa-folder-plus"></i> 新增類別
+              </button>
+              <button type="button" onclick="openManageCategoriesModal()" class="text-[11px] font-bold text-cocoaLight hover:text-roseDark hover:underline flex items-center gap-1">
+                <i class="fa-solid fa-pen-to-square"></i> 編輯類別
+              </button>
+            </div>
+          </div>
+          <div id="add-cat-box" class="hidden flex flex-wrap gap-2">
+            <input id="new-shop-cat-name" type="text" placeholder="輸入新類別（例：衣服、伴手禮、零食）" class="flex-1 min-w-[160px] bg-cream border border-blushMid rounded-xl px-3 py-1.5 text-xs text-cocoa outline-none focus:border-roseDust" />
+            <button type="button" onclick="submitNewShopCategory()" class="bg-roseDust hover:bg-roseDark text-white text-xs font-bold px-3.5 py-1.5 rounded-xl transition shrink-0">
+              建立類別
+            </button>
+          </div>
+          <div id="shop-filter-bar" class="flex flex-wrap gap-1.5 w-full"></div>
+        </div>
+      </div>
+
+      <div id="shopping-list-container" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== 分頁五：5人分帳 ==================== -->
+    <section id="tab-expense" class="tab-panel space-y-4 w-full">
+      <div class="bg-gradient-to-r from-blush to-cream rounded-3xl p-4 sm:p-5 shadow-card border border-blushMid">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-cocoa flex items-center gap-2">
+            <i class="fa-solid fa-coins text-roseDark"></i> 最新參考匯率（可手動微調）
+          </h3>
+          <div class="flex items-center gap-1.5 text-xs text-cocoaLight bg-white/95 px-3 py-1.5 rounded-xl border border-blushMid">
+            <span>1,000 KRW ≈</span>
+            <input id="exp-rate-input" type="number" step="0.1" min="1" value="24.7" onchange="syncRate(this.value)" class="w-12 bg-transparent border-b border-roseDust text-center font-bold text-cocoa outline-none" />
+            <span>TWD</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-4 w-full">
+        <div class="md:col-span-2 bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-blushMid space-y-3 min-w-0">
+          <h3 class="text-base font-bold text-cocoa"><i class="fa-solid fa-plus-circle text-roseDust mr-1.5"></i>新增共同消費</h3>
+          <form onsubmit="addExpense(event)" class="space-y-3">
+            <div>
+              <label class="block text-[11px] font-bold text-cocoaLight mb-1">消費項目</label>
+              <input id="exp-title" type="text" placeholder="例如：橋村炸雞、計程車" required class="w-full bg-cream border border-blushMid rounded-xl px-3.5 py-2 text-sm text-cocoa outline-none focus:border-roseDust" />
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div class="col-span-2 min-w-0">
+                <label class="block text-[11px] font-bold text-cocoaLight mb-1">金額</label>
+                <input id="exp-amount" type="number" step="any" min="1" placeholder="輸入金額" required class="w-full bg-cream border border-blushMid rounded-xl px-3 py-2 text-sm font-bold text-cocoa outline-none focus:border-roseDust" />
+              </div>
+              <div class="min-w-0">
+                <label class="block text-[11px] font-bold text-cocoaLight mb-1">幣別</label>
+                <select id="exp-currency" class="w-full bg-cream border border-blushMid rounded-xl px-2 py-2 text-sm font-bold text-cocoa outline-none focus:border-roseDust">
+                  <option value="KRW">KRW</option>
+                  <option value="TWD">TWD</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-cocoaLight mb-1">墊付成員</label>
+              <select id="exp-payer" class="w-full bg-cream border border-blushMid rounded-xl px-3 py-2 text-sm font-semibold text-cocoa outline-none focus:border-roseDust"></select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-cocoaLight mb-1">付款方式</label>
+              <select id="exp-payment" class="w-full bg-cream border border-blushMid rounded-xl px-3 py-2 text-sm font-semibold text-cocoa outline-none focus:border-roseDust">
+                <option value="刷卡">💳 刷卡</option>
+                <option value="現金">💵 現金</option>
+              </select>
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-[11px] font-bold text-cocoaLight">參與分攤成員</label>
+                <button type="button" onclick="toggleAllParticipants()" class="text-[10px] font-bold text-roseDark hover:underline">全選/取消</button>
+              </div>
+              <div id="exp-participants-container" class="flex flex-wrap gap-1.5"></div>
+            </div>
+            <button type="submit" class="w-full bg-roseDust hover:bg-roseDark text-white font-bold text-sm py-2.5 rounded-xl transition shadow-sm active:scale-95">
+              加入記帳
+            </button>
+          </form>
+        </div>
+
+        <div class="md:col-span-3 bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-blushMid space-y-4 min-w-0">
+          <h3 class="text-base font-bold text-cocoa"><i class="fa-solid fa-scale-balanced text-roseDust mr-1.5"></i>分帳結算（換算台幣）</h3>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-cream rounded-2xl p-3.5 border border-creamDark text-center min-w-0">
+              <p class="text-[11px] font-bold text-cocoaLight">總花費</p>
+              <p id="exp-total-twd" class="text-xl font-bold text-cocoa mt-0.5 truncate">$0</p>
+              <p id="exp-total-krw" class="text-[10px] text-cocoaLight truncate">≈ ₩0</p>
+            </div>
+            <div class="bg-blush rounded-2xl p-3.5 border border-blushMid text-center min-w-0">
+              <p class="text-[11px] font-bold text-roseDark">每人平均</p>
+              <p id="exp-avg-twd" class="text-xl font-bold text-cocoa mt-0.5 truncate">$0</p>
+              <p class="text-[10px] text-cocoaLight">以 5 人計</p>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-xs font-bold text-cocoa mb-2">各成員餘額：</p>
+            <div id="member-balances-list" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+          </div>
+
+          <div>
+            <p class="text-xs font-bold text-cocoa mb-2">最簡化結算轉帳建議：</p>
+            <div id="settlement-list" class="space-y-1.5 text-xs"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-blushMid space-y-3 w-full">
+        <h3 class="text-base font-bold text-cocoa">消費明細紀錄</h3>
+        <div id="expense-list" class="space-y-2"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 手機版底部導覽列 -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-blushMid shadow-nav px-1 pt-2 pb-3 w-full">
+    <div class="grid grid-cols-5 gap-0.5">
+      <button onclick="switchTab('home')" data-tab="home" class="nav-mobile flex flex-col items-center gap-0.5 py-1 rounded-xl text-roseDark transition">
+        <i class="fa-solid fa-house text-base"></i>
+        <span class="text-[10px] font-bold">首頁資訊</span>
+      </button>
+      <button onclick="switchTab('itinerary')" data-tab="itinerary" class="nav-mobile flex flex-col items-center gap-0.5 py-1 rounded-xl text-cocoaLight transition">
+        <i class="fa-solid fa-timeline text-base"></i>
+        <span class="text-[10px] font-bold">每日行程</span>
+      </button>
+      <button onclick="switchTab('checklist')" data-tab="checklist" class="nav-mobile flex flex-col items-center gap-0.5 py-1 rounded-xl text-cocoaLight transition">
+        <i class="fa-solid fa-suitcase-rolling text-base"></i>
+        <span class="text-[10px] font-bold">準備清單</span>
+      </button>
+      <button onclick="switchTab('shopping')" data-tab="shopping" class="nav-mobile flex flex-col items-center gap-0.5 py-1 rounded-xl text-cocoaLight transition">
+        <i class="fa-solid fa-bag-shopping text-base"></i>
+        <span class="text-[10px] font-bold">購物清單</span>
+      </button>
+      <button onclick="switchTab('expense')" data-tab="expense" class="nav-mobile flex flex-col items-center gap-0.5 py-1 rounded-xl text-cocoaLight transition">
+        <i class="fa-solid fa-calculator text-base"></i>
+        <span class="text-[10px] font-bold">5人分帳</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Modal: 新增 / 編輯行程 -->
+  <div id="modal-add-itinerary" class="fixed inset-0 z-50 hidden items-center justify-center bg-cocoa/35 backdrop-blur-xs p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl w-full max-w-md p-5 sm:p-6 shadow-xl border border-blushMid space-y-4 my-auto">
+      <div class="flex items-center justify-between">
+        <h3 id="iti-modal-title" class="text-base font-bold text-cocoa"><i class="fa-solid fa-circle-plus text-roseDust mr-1.5"></i>新增行程項目</h3>
+        <button onclick="closeAddItineraryModal()" class="text-cocoaLight hover:text-cocoa p-1"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form onsubmit="submitNewItinerary(event)" class="space-y-3">
+        <input type="hidden" id="edit-iti-id" value="" />
+        <div>
+          <label class="block text-[11px] font-bold text-cocoaLight mb-1">時間 / 標籤（選填）</label>
+          <input id="add-iti-time" type="text" placeholder="例如：15:30 或 下午茶" class="w-full bg-cream border border-blushMid rounded-xl px-3.5 py-2 text-sm text-cocoa outline-none focus:border-roseDust" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-cocoaLight mb-1">景點 / 行程名稱 *</label>
+          <input id="add-iti-title" type="text" placeholder="例如：聖水洞排隊咖啡廳" required class="w-full bg-cream border border-blushMid rounded-xl px-3.5 py-2 text-sm text-cocoa outline-none focus:border-roseDust" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-cocoaLight mb-1">Naver Map 連結或搜尋關鍵字（選填）</label>
+          <input id="add-iti-map" type="text" placeholder="貼上 Naver Map 網址或輸入關鍵字" class="w-full bg-cream border border-blushMid rounded-xl px-3.5 py-2 text-sm text-cocoa outline-none focus:border-roseDust" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-cocoaLight mb-1">IG / 小紅書影片連結（選填）</label>
+          <input id="add-iti-social" type="url" placeholder="https://www.instagram.com/... 或小紅書網址" class="w-full bg-cream border border-blushMid rounded-xl px-3.5 py-2 text-sm text-cocoa outline-none focus:border-roseDust" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-cocoaLight mb-1">備註（選填）</label>
+          <textarea id="add-iti-note" rows="2" placeholder="輸入交通方式、提醒或必吃..." class="w-full bg-cream border border-blushMid rounded-xl px-3.5 py-2 text-sm text-cocoa outline-none focus:border-roseDust resize-none"></textarea>
+        </div>
+        <div class="flex gap-2 pt-1">
+          <button type="button" onclick="closeAddItineraryModal()" class="flex-1 bg-creamDark text-cocoa font-bold text-sm py-2.5 rounded-xl">取消</button>
+          <button type="submit" id="iti-modal-submit" class="flex-1 bg-roseDust hover:bg-roseDark text-white font-bold text-sm py-2.5 rounded-xl">加入行程</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: 新增 / 編輯購物商品 -->
+  <div id="modal-shop-item" class="fixed inset-0 z-50 hidden items-center justify-center bg-cocoa/40 backdrop-blur-xs p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl w-full max-w-md p-5 sm:p-6 shadow-xl border border-blushMid space-y-4 my-auto">
+      <div class="flex items-center justify-between">
+        <h3 id="shop-modal-title" class="text-base font-bold text-cocoa"><i class="fa-solid fa-bag-shopping text-roseDust mr-1.5"></i>新增購物商品</h3>
+        <button type="button" onclick="closeShopModal()" class="text-cocoaLight hover:text-cocoa p-1"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form onsubmit="submitShopItemForm(event)" class="space-y-3">
+        <input type="hidden" id="shop-edit-id" value="" />
+        <div>
+          <label class="block text-[11px] font-bold text-cocoaLight mb-1">商品名稱 *</label>
+          <input id="shop-input-name" type="text" placeholder="例如：小粉乳、面膜、圍巾" required class="w-full bg-cream border border-blushMid rounded-xl px-3.5 py-2 text-sm text-cocoa outline-none focus:border-roseDust" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold text-cocoaLight mb-1">清單歸屬</label>
+            <select id="shop-input-owner" class="w-full bg-cream border border-blushMid rounded-xl px-3 py-2 text-xs font-bold text-cocoa outline-none focus:border-roseDust"></select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-cocoaLight mb-1">類別</label>
+            <select id="shop-input-cat" class="w-full bg-cream border border-blushMid rounded-xl px-3 py-2 text-xs font-bold text-cocoa outline-none focus:border-roseDust"></select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-cocoaLight mb-1">商品網頁連結（選填）</label>
+          <input id="shop-input-url" type="url" placeholder="https://..." class="w-full bg-cream border border-blushMid rounded-xl px-3.5 py-2 text-xs text-cocoa outline-none focus:border-roseDust" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-cocoaLight mb-1">備註（選填）</label>
+          <input id="shop-input-note" type="text" placeholder="例如：2罐、自然色、約 ₩15,000" class="w-full bg-cream border border-blushMid rounded-xl px-3.5 py-2 text-xs text-cocoa outline-none focus:border-roseDust" />
+        </div>
+        <div class="space-y-2">
+          <label class="block text-[11px] font-bold text-cocoaLight">上傳照片（選填，自動壓縮保存）</label>
+          <div class="flex items-center gap-3 flex-wrap">
+            <label class="cursor-pointer inline-flex items-center gap-1.5 bg-blush hover:bg-blushMid text-roseDark text-xs font-bold px-3.5 py-2 rounded-xl border border-blushMid transition">
+              <i class="fa-solid fa-camera"></i> 選擇照片
+              <input id="shop-input-photo" type="file" accept="image/*" class="hidden" onchange="handleShopPhotoUpload(event)" />
+            </label>
+            <div id="shop-photo-preview-wrap" class="hidden relative">
+              <img id="shop-photo-preview" src="" alt="預覽圖" class="w-14 h-14 object-cover rounded-xl border border-blushMid shadow-sm" />
+              <button type="button" onclick="clearShopPhotoPreview()" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-cocoa text-white text-[10px] flex items-center justify-center shadow">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="closeShopModal()" class="flex-1 bg-creamDark text-cocoa font-bold text-sm py-2.5 rounded-xl">取消</button>
+          <button type="submit" class="flex-1 bg-roseDust hover:bg-roseDark text-white font-bold text-sm py-2.5 rounded-xl shadow-sm">儲存商品</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: 照片放大檢視 (Lightbox) -->
+  <div id="modal-lightbox" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center bg-cocoa/80 backdrop-blur-sm p-4">
+    <div class="relative max-w-lg w-full flex flex-col items-center gap-3" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="商品照片放大檢視" class="max-h-[80vh] w-auto max-w-full rounded-2xl shadow-2xl border-2 border-white/80 object-contain bg-white" />
+      <p id="lightbox-caption" class="text-white text-sm font-bold text-center px-3"></p>
+      <button type="button" onclick="closeLightbox()" class="bg-white/90 text-cocoa font-bold text-xs px-5 py-2 rounded-full shadow">
+        關閉檢視
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal: 重置確認 -->
+  <div id="modal-reset" class="fixed inset-0 z-50 hidden items-center justify-center bg-cocoa/35 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl w-full max-w-sm p-6 shadow-xl border border-blushMid text-center space-y-4">
+      <div class="w-12 h-12 rounded-2xl bg-blush text-roseDark flex items-center justify-center mx-auto text-xl">
+        <i class="fa-solid fa-rotate-left"></i>
+      </div>
+      <div>
+        <h3 class="text-lg font-bold text-cocoa">確定要重置資料嗎？</h3>
+        <p class="text-xs text-cocoaLight mt-1">將清除所有勾選、備註、新增項目與記帳，恢復成預設原檔內容。</p>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="closeResetModal()" class="flex-1 bg-creamDark text-cocoa font-bold text-sm py-2.5 rounded-xl">取消</button>
+        <button onclick="confirmResetData()" class="flex-1 bg-roseDust text-white font-bold text-sm py-2.5 rounded-xl">確定重置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: 編輯/管理購物類別 -->
+  <div id="modal-manage-cats" class="fixed inset-0 z-50 hidden items-center justify-center bg-cocoa/40 backdrop-blur-xs p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl w-full max-w-sm p-5 sm:p-6 shadow-xl border border-blushMid space-y-4 my-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-cocoa"><i class="fa-solid fa-tags text-roseDust mr-1.5"></i>編輯購物類別</h3>
+        <button type="button" onclick="closeManageCategoriesModal()" class="text-cocoaLight hover:text-cocoa p-1"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="manage-cats-list" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+      <button type="button" onclick="closeManageCategoriesModal()" class="w-full bg-roseDust hover:bg-roseDark text-white font-bold text-sm py-2.5 rounded-xl">完成</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'korea_trip_ok_or_not_cafe_v3';
+    const DEFAULT_SHOP_CATEGORIES = ['美妝', '藥局', '便利商店', '機場(免稅商店)', '伴手禮', '尚未分類'];
+
+    function createDefaultMemberChecklist() {
+      return {
+        '必備': [{ id: 'c1', text: '護照', checked: false }],
+        '住宿類': [
+          { id: 'c2', text: '韓國轉接頭', checked: false },
+          { id: 'c3', text: '充電頭', checked: false },
+          { id: 'c4', text: '充電線', checked: false },
+          { id: 'c5', text: '*拖鞋（地滑不要帶鞋底磨平的）', checked: false },
+          { id: 'c6', text: '短褲', checked: false }
+        ],
+        '行走類': [{ id: 'c7', text: '包包（不要廢包）', checked: false }],
+        '保暖類': [
+          { id: 'c8', text: '帽子', checked: false },
+          { id: 'c9', text: '耳罩', checked: false },
+          { id: 'c10', text: '羽絨服或大衣', checked: false },
+          { id: 'c11', text: '加絨褲襪', checked: false },
+          { id: 'c12', text: '襪子', checked: false },
+          { id: 'c13', text: '*暖暖包', checked: false },
+          { id: 'c14', text: '口罩', checked: false }
+        ],
+        '其他': []
+      };
+    }
+
+    function createDefaultChecklistsByMember() {
+      return {
+        '0': createDefaultMemberChecklist(),
+        '1': createDefaultMemberChecklist(),
+        '2': createDefaultMemberChecklist(),
+        '3': createDefaultMemberChecklist(),
+        '4': createDefaultMemberChecklist()
+      };
+    }
+
+    const defaultData = {
+      members: ['陳浿青', '成員2', '成員3', '成員4', '成員5'],
+      twdPer1000Krw: 24.7,
+      shopCategories: [...DEFAULT_SHOP_CATEGORIES],
+      itinerary: {
+        'Day 1': {
+          label: 'Day 1 (01/09)',
+          mainArea: '高雄 → 金浦 → 住宿 → 橋(校)村炸雞',
+          items: [
+            { id: 'd1-1', time: '12:00 / 12:30', title: '12:00 巨蛋站集合 → 12:30 小港機場', mapQuery: '高雄國際機場', checked: false, note: '虎航 IT662，手提 10kg、托運 20kg、不含餐食' },
+            { id: 'd1-2', time: '15:00~19:45', title: '小港起飛 → 金浦機場落地', mapQuery: 'Gimpo International Airport', checked: false, note: '15:00 台灣時間起飛，19:45 韓國時間落地' },
+            { id: 'd1-3', time: '19:45~21:00', title: '出關、拿行李', mapQuery: 'Gimpo International Airport', checked: false, note: '' },
+            { id: 'd1-4', time: '21:00~22:00', title: '買交通卡與前往住宿（Seoullo Inn）', mapQuery: '서울특별시 중구 만리재로 183', checked: false, note: '地鐵 / 計程車約 350 / 機場大巴' },
+            { id: 'd1-5', time: '22:45~00:00', title: '橋(校)村炸雞 首爾市廳店', mapQuery: '교촌치킨 서울시청점', checked: false, note: '營業 12:00~01:00（最後點餐 00:00）\n市廳站或計程車約 65/人\n上次經驗：帶水！' },
+            { id: 'd1-6', time: '00:00~00:15', title: '回住所與 CU / GS25 買早餐', mapQuery: 'CU 만리재로', checked: false, note: '' }
+          ]
+        },
+        'Day 2': {
+          label: 'Day 2 (01/10)',
+          mainArea: '聖水 → 明洞 + 樂天超市',
+          items: [
+            { id: 'd2-1', time: '上午', title: '聖水 · 純拍照：奉恩寺 / 圖書館', mapQuery: 'Bongeunsa Temple', checked: false, note: '' },
+            { id: 'd2-2', time: '吃', title: '帥哥咖啡廳、啾啾推薦咖啡廳、海帶湯麵、蝴蝶結麵包、法式吐司', mapQuery: 'Seongsu-dong cafe', checked: false, note: '' },
+            { id: 'd2-3', time: '逛', title: '小粉乳、眼鏡、超大化妝品店、加息氣墊', mapQuery: 'Olive Young Seongsu', checked: false, note: '' },
+            { id: 'd2-4', time: '下午', title: '回住的地方休息', mapQuery: '서울특별시 중구 만리재로 183', checked: false, note: '' },
+            { id: 'd2-5', time: '晚上', title: '明洞 + 樂天超市', mapQuery: 'Myeongdong Seoul', checked: false, note: '' }
+          ]
+        },
+        'Day 3': {
+          label: 'Day 3 (01/11)',
+          mainArea: '景福宮 → 北屋韓屋村 → 廣藏市場 → 弘大',
+          items: [
+            { id: 'd3-1', time: '上午', title: '景福宮（推薦計程車）', mapQuery: 'Gyeongbokgung Palace', checked: false, note: '韓服換裝拍照，記得先化妝捲髮' },
+            { id: 'd3-2', time: '午餐', title: '北屋韓屋村（午餐或 BHC 炸雞）', mapQuery: 'Bukchon Hanok Village', checked: false, note: '' },
+            { id: 'd3-2b', time: '下午', title: '廣藏市場', mapQuery: '광장시장', checked: false, note: '' },
+            { id: 'd3-3', time: '下午', title: '休息', mapQuery: '서울특별시 중구 만리재로 183', checked: false, note: '' },
+            { id: 'd3-4', time: '晚上', title: '弘大', mapQuery: 'Hongdae Street Seoul', checked: false, note: '' }
+          ]
+        },
+        'Day 4': {
+          label: 'Day 4 (01/12)',
+          mainArea: '一日行程 → 明洞',
+          items: [
+            { id: 'd4-1', time: '白天', title: '一日行程', mapQuery: 'Seoul', checked: false, note: '' },
+            { id: 'd4-2', time: '下午', title: '休息', mapQuery: '서울특별시 중구 만리재로 183', checked: false, note: '' },
+            { id: 'd4-3', time: '晚上', title: '明洞（鐵板雞!!!!!!!!）', mapQuery: '명동 닭갈비', checked: false, note: '' }
+          ]
+        },
+        'Day 5': {
+          label: 'Day 5 (01/13)',
+          mainArea: '望遠市場 → 弘大 → 首爾塔',
+          items: [
+            { id: 'd5-1', time: '上午', title: '望遠市場（棉被、生章魚、草莓、小吃）', mapQuery: 'Mangwon Market Seoul', checked: false, note: '' },
+            { id: 'd5-2', time: '下午', title: '弘大', mapQuery: 'Hongdae Street Seoul', checked: false, note: '' },
+            { id: 'd5-3', time: '晚上', title: '首爾塔', mapQuery: 'N서울타워', checked: false, note: '' }
+          ]
+        },
+        'Day 6': {
+          label: 'Day 6 (01/14)',
+          mainArea: '彈性調整（先暫定聖水）',
+          reminder: '彈性調整 · 先暫定聖水 · 記得買伴手禮',
+          items: [
+            { id: 'd6-1', time: '全天', title: '彈性調整 · 先暫定聖水（記得買伴手禮）', mapQuery: 'Seongsu-dong Seoul', checked: false, note: '' },
+            { id: 'd6-2', time: '晚上', title: '整理行李・準備回台灣', mapQuery: '서울특별시 중구 만리재로 183', checked: false, note: '確認護照、行動電源貼絕緣膠帶放隨身行李、無線離子夾不可上機' }
+          ]
+        },
+        'Day 7': {
+          label: 'Day 7 (01/15)',
+          mainArea: '首爾站 → 仁川機場 → 回高雄',
+          items: [
+            { id: 'd7-1', time: '06:50', title: '出發', mapQuery: '서울특별시 중구 만리재로 183', checked: false, note: '' },
+            { id: 'd7-2', time: '06:50~07:15', title: '到首爾站 B3 月台（要搭 07:20 直達車）', mapQuery: 'Seoul Station AREX', checked: false, note: 'AREX 普通列車（All-stop，非 express）\n07:22 是往黔岩不要搭！\n07:20 直達車約 45 分\n錯過等 07:27、07:37 站站停約 1 小時' },
+            { id: 'd7-3', time: '08:20~11:00', title: '退稅、買伴手禮、吃飯、報到', mapQuery: 'Incheon International Airport', checked: false, note: '' },
+            { id: 'd7-4', time: '12:00', title: '中華航空 CI165 起飛（韓國時間）', mapQuery: 'Incheon International Airport', checked: false, note: '經濟艙基本、托運 23kg、包含餐食' },
+            { id: 'd7-5', time: '14:15', title: '小港機場落地（台灣時間）', mapQuery: '高雄國際機場', checked: false, note: '' }
+          ]
+        }
+      },
+      checklistsByMember: createDefaultChecklistsByMember(),
+      shopping: [
+        { id: 's1', owner: '0', category: '尚未分類', text: '乳液', note: '陳浿青原檔清單', url: '', photo: '', checked: false },
+        { id: 's2', owner: '0', category: '尚未分類', text: '小粉乳', note: '陳浿青原檔清單', url: '', photo: '', checked: false }
+      ],
+      expenses: []
+    };
+
+    let appData = loadData();
+    let activeDay = 'Day 1';
+    let activeChecklistOwner = '0';
+    let activeShopOwner = 'shared';
+    let activeShopFilter = '全部';
+    let pendingShopPhoto = '';
+
+    function loadData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (!Array.isArray(parsed.shopCategories) || !parsed.shopCategories.length) {
+            parsed.shopCategories = [...DEFAULT_SHOP_CATEGORIES];
+          }
+          if (!parsed.checklistsByMember) {
+            parsed.checklistsByMember = createDefaultChecklistsByMember();
+            if (parsed.checklists) {
+              parsed.checklistsByMember['0'] = parsed.checklists;
+            }
+          }
+          ['0', '1', '2', '3', '4'].forEach(k => {
+            if (!parsed.checklistsByMember[k]) {
+              parsed.checklistsByMember[k] = createDefaultMemberChecklist();
+            } else if (!parsed.checklistsByMember[k]['其他']) {
+              parsed.checklistsByMember[k]['其他'] = [];
+            }
+          });
+          return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(defaultData));
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) {
+        showToast('儲存空間已滿（建議刪除部分照片）', 'fa-circle-exclamation');
+      }
+    }
+
+    let toastTimer;
+    function showToast(msg, icon = 'fa-circle-check') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').className = `fa-solid ${icon} text-matcha`;
+      toast.classList.remove('opacity-0', '-translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-4');
+      }, 2100);
+    }
+
+    function copyText(text, msg = '已複製！') {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      try { document.execCommand('copy'); showToast(msg); }
+      catch (e) { showToast('複製失敗', 'fa-circle-exclamation'); }
+      document.body.removeChild(temp);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[m]);
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-desktop').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.classList.toggle('bg-white', active);
+        btn.classList.toggle('text-cocoa', active);
+        btn.classList.toggle('shadow-sm', active);
+        btn.classList.toggle('text-cocoaLight', !active);
+        const icon = btn.querySelector('i');
+        if (icon) icon.classList.toggle('text-roseDust', active);
+      });
+
+      document.querySelectorAll('.nav-mobile').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.classList.toggle('text-roseDark', active);
+        btn.classList.toggle('text-cocoaLight', !active);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateCountdown() {
+      const target = new Date('2027-01-09T00:00:00+08:00');
+      const diff = Math.ceil((target - new Date()) / (1000 * 60 * 60 * 24));
+      document.getElementById('countdown-days').textContent = diff > 0 ? diff : 0;
+    }
+
+    function toggleDoorPin() {
+      const textEl = document.getElementById('door-pin-text');
+      const iconEl = document.getElementById('door-pin-icon');
+      const isHidden = textEl.textContent === '••••';
+      textEl.textContent = isHidden ? '2930' : '••••';
+      iconEl.className = isHidden ? 'fa-regular fa-eye-slash text-xs' : 'fa-regular fa-eye text-xs';
+    }
+
+    function syncRate(val) {
+      const parsed = parseFloat(val);
+      if (isNaN(parsed) || parsed <= 0) return;
+      appData.twdPer1000Krw = parsed;
+      saveData();
+      document.getElementById('home-rate-input').value = parsed;
+      document.getElementById('exp-rate-input').value = parsed;
+      homeConvert('krw');
+      renderExpenses();
+      showToast(`已更新匯率：1,000 KRW ≈ ${parsed} TWD`);
+    }
+
+    function homeConvert(from) {
+      const rate = appData.twdPer1000Krw || 24.7;
+      const krwEl = document.getElementById('home-conv-krw');
+      const twdEl = document.getElementById('home-conv-twd');
+      if (from === 'krw') {
+        const val = parseFloat(krwEl.value);
+        twdEl.value = isNaN(val) ? '' : Math.round(((val / 1000) * rate) * 10) / 10;
+      } else {
+        const val = parseFloat(twdEl.value);
+        krwEl.value = isNaN(val) ? '' : Math.round((val / rate) * 1000);
+      }
+    }
+
+    function renderMembers() {
+      const container = document.getElementById('member-badges-container');
+      const colors = ['bg-blush text-roseDark', 'bg-matcha/70 text-cocoa', 'bg-amber-100 text-amber-800', 'bg-purple-100 text-ci', 'bg-rose-100 text-rose-500'];
+      container.innerHTML = appData.members.map((name, idx) => `
+        <div class="flex items-center gap-2 bg-cream rounded-2xl px-2.5 py-2 border border-blushMid focus-within:border-roseDust transition min-w-0">
+          <div class="w-6 h-6 rounded-lg ${colors[idx % colors.length]} flex items-center justify-center text-xs font-bold shrink-0">${idx + 1}</div>
+          <input type="text" value="${escapeHtml(name)}" onchange="updateMemberName(${idx}, this.value)"
+            class="w-full min-w-0 bg-transparent text-xs font-bold text-cocoa outline-none" title="點擊編輯名稱" />
+        </div>
+      `).join('');
+
+      document.getElementById('exp-payer').innerHTML = appData.members.map((name, idx) => `<option value="${idx}">${escapeHtml(name)}</option>`).join('');
+      document.getElementById('exp-participants-container').innerHTML = appData.members.map((name, idx) => `
+        <label class="inline-flex items-center gap-1.5 bg-cream border border-blushMid rounded-xl px-2.5 py-1.5 text-xs font-semibold text-cocoa cursor-pointer select-none">
+          <input type="checkbox" class="exp-part-check accent-[#E59AA8]" value="${idx}" checked />
+          <span>${escapeHtml(name)}</span>
+        </label>
+      `).join('');
+    }
+
+    function updateMemberName(idx, val) {
+      appData.members[idx] = val.trim() || `成員${idx + 1}`;
+      saveData();
+      renderMembers();
+      renderExpenses();
+      renderChecklistOwnerTabs();
+      renderChecklists();
+      renderShopOwnerTabs();
+      renderShoppingList();
+      showToast('已更新成員名稱');
+    }
+
+    function updateOverallProgress() {
+      let total = 0, done = 0;
+      Object.values(appData.itinerary).forEach(day => {
+        day.items.forEach(item => { total++; if (item.checked) done++; });
+      });
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+      document.getElementById('home-progress-bar').style.width = `${pct}%`;
+      document.getElementById('home-progress-text').textContent = `${pct}% (${done}/${total})`;
+    }
+
+    // ==================== 每日行程 ====================
+    function renderDaySelector() {
+      document.getElementById('day-selector').innerHTML = Object.keys(appData.itinerary).map(dayKey => {
+        const day = appData.itinerary[dayKey];
+        const isActive = dayKey === activeDay;
+        return `<button onclick="selectDay('${dayKey}')" class="px-3 py-1.5 rounded-2xl text-xs font-bold whitespace-nowrap transition border ${
+          isActive ? 'bg-roseDust text-white border-roseDust shadow-sm' : 'bg-white text-cocoaLight border-blushMid hover:border-roseDust'
+        }">${day.label}</button>`;
+      }).join('');
+    }
+
+    function selectDay(dayKey) {
+      activeDay = dayKey;
+      renderDaySelector();
+      renderItineraryList();
+    }
+
+    function renderItineraryList() {
+      const day = appData.itinerary[activeDay];
+      document.getElementById('current-day-badge').textContent = day.label;
+      document.getElementById('current-day-area').textContent = `主要區域：${day.mainArea}`;
+
+      const banner = document.getElementById('day-reminder-banner');
+      if (day.reminder) {
+        document.getElementById('day-reminder-text').textContent = day.reminder;
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      const doneCount = day.items.filter(i => i.checked).length;
+      const totalCount = day.items.length;
+      document.getElementById('day-progress-text').textContent = `${doneCount} / ${totalCount}`;
+      document.getElementById('day-progress-bar').style.width = `${totalCount ? Math.round((doneCount / totalCount) * 100) : 0}%`;
+
+      document.getElementById('itinerary-list').innerHTML = day.items.map(item => {
+        const rawMap = (item.mapQuery || item.title || '').trim();
+        const mapUrl = /^https?:\/\//i.test(rawMap)
+          ? rawMap
+          : `https://map.naver.com/p/search/${encodeURIComponent(rawMap)}`;
+        const socialUrl = (item.socialUrl || '').trim();
+        const socialBtn = socialUrl
+          ? `<a href="${escapeHtml(socialUrl)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 bg-blush hover:bg-blushMid text-roseDark border border-roseDust/40 text-[11px] font-bold px-2.5 py-1 rounded-xl transition shadow-sm active:scale-95">
+               <i class="fa-brands fa-instagram"></i> IG / 小紅書
+             </a>`
+          : '';
+        return `
+          <div class="relative flex items-start gap-3 sm:gap-4 min-w-0">
+            <label class="relative z-10 flex items-center justify-center cursor-pointer mt-3 shrink-0" title="勾選「我們去過了！」">
+              <input type="checkbox" class="timeline-check sr-only" ${item.checked ? 'checked' : ''} onchange="toggleItineraryCheck('${item.id}')" />
+              <div class="timeline-node w-8 h-8 rounded-full border-[3px] border-blushMid bg-white flex items-center justify-center shadow-sm transition-all">
+                <i class="fa-solid fa-heart text-[11px] opacity-0 scale-50 transition-all"></i>
+              </div>
+            </label>
+            <div class="flex-1 min-w-0 bg-white rounded-3xl p-4 shadow-card border ${item.checked ? 'border-roseDust/55 bg-blush/20' : 'border-blushMid'} transition space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+                  ${item.time ? `<span class="text-[11px] font-bold bg-blush text-roseDark px-2.5 py-0.5 rounded-full shrink-0">${escapeHtml(item.time)}</span>` : ''}
+                  ${item.checked ? `<span class="text-[10px] font-bold bg-roseDust text-white px-2 py-0.5 rounded-full shrink-0">去過了 ✿</span>` : ''}
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                  <a href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 bg-naver hover:bg-naverDark text-white text-[11px] font-bold px-2.5 py-1 rounded-xl transition shadow-sm active:scale-95">
+                    <i class="fa-solid fa-location-dot"></i> Naver Map
+                  </a>
+                  ${socialBtn}
+                  <button onclick="openEditItineraryModal('${item.id}')" class="text-cocoaLight/60 hover:text-roseDark p-1 transition" title="編輯">
+                    <i class="fa-regular fa-pen-to-square text-xs"></i>
+                  </button>
+                  <button onclick="deleteItineraryItem('${item.id}')" class="text-cocoaLight/45 hover:text-roseDark p-1 transition" title="刪除">
+                    <i class="fa-regular fa-trash-can text-xs"></i>
+                  </button>
+                </div>
+              </div>
+              <h4 class="text-sm sm:text-base font-bold break-words ${item.checked ? 'line-through text-cocoaLight' : 'text-cocoa'}">${escapeHtml(item.title)}</h4>
+              <div class="bg-cream rounded-2xl p-3 border border-creamDark flex items-start gap-2">
+                <i class="fa-regular fa-note-sticky text-roseDust text-xs mt-1 shrink-0"></i>
+                <textarea rows="${Math.max(1, (item.note || '').split('\n').length)}" placeholder="新增隨手備註..." onchange="updateItineraryNote('${item.id}', this.value)"
+                  class="w-full min-w-0 bg-transparent text-xs text-cocoa outline-none resize-y leading-relaxed whitespace-pre-wrap">${escapeHtml(item.note || '')}</textarea>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+      updateOverallProgress();
+    }
+
+    function toggleItineraryCheck(id) {
+      const item = appData.itinerary[activeDay].items.find(i => i.id === id);
+      if (item) {
+        item.checked = !item.checked;
+        saveData();
+        renderItineraryList();
+        if (item.checked) showToast('已打卡「去過了」 ✿');
+      }
+    }
+
+    function updateItineraryNote(id, note) {
+      const item = appData.itinerary[activeDay].items.find(i => i.id === id);
+      if (item) {
+        item.note = note;
+        saveData();
+      }
+    }
+
+    function deleteItineraryItem(id) {
+      appData.itinerary[activeDay].items = appData.itinerary[activeDay].items.filter(i => i.id !== id);
+      saveData();
+      renderItineraryList();
+      showToast('已刪除行程項目');
+    }
+
+    function openAddItineraryModal() {
+      document.getElementById('edit-iti-id').value = '';
+      document.getElementById('iti-modal-title').innerHTML = '<i class="fa-solid fa-circle-plus text-roseDust mr-1.5"></i>新增行程項目';
+      document.getElementById('iti-modal-submit').textContent = '加入行程';
+      document.getElementById('add-iti-time').value = '';
+      document.getElementById('add-iti-title').value = '';
+      document.getElementById('add-iti-map').value = '';
+      document.getElementById('add-iti-social').value = '';
+      document.getElementById('add-iti-note').value = '';
+      const m = document.getElementById('modal-add-itinerary');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function openEditItineraryModal(id) {
+      const item = appData.itinerary[activeDay].items.find(i => i.id === id);
+      if (!item) return;
+      document.getElementById('edit-iti-id').value = item.id;
+      document.getElementById('iti-modal-title').innerHTML = '<i class="fa-regular fa-pen-to-square text-roseDust mr-1.5"></i>編輯行程項目';
+      document.getElementById('iti-modal-submit').textContent = '儲存修改';
+      document.getElementById('add-iti-time').value = item.time || '';
+      document.getElementById('add-iti-title').value = item.title || '';
+      document.getElementById('add-iti-map').value = item.mapQuery || '';
+      document.getElementById('add-iti-social').value = item.socialUrl || '';
+      document.getElementById('add-iti-note').value = item.note || '';
+      const m = document.getElementById('modal-add-itinerary');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeAddItineraryModal() {
+      const m = document.getElementById('modal-add-itinerary');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function submitNewItinerary(e) {
+      e.preventDefault();
+      const editId = document.getElementById('edit-iti-id').value;
+      const time = document.getElementById('add-iti-time').value.trim();
+      const title = document.getElementById('add-iti-title').value.trim();
+      const mapQuery = document.getElementById('add-iti-map').value.trim() || title;
+      const socialUrl = document.getElementById('add-iti-social').value.trim();
+      const note = document.getElementById('add-iti-note').value.trim();
+      if (!title) return;
+
+      if (editId) {
+        const item = appData.itinerary[activeDay].items.find(i => i.id === editId);
+        if (item) {
+          item.time = time;
+          item.title = title;
+          item.mapQuery = mapQuery;
+          item.socialUrl = socialUrl;
+          item.note = note;
+        }
+        showToast('已更新行程項目');
+      } else {
+        appData.itinerary[activeDay].items.push({
+          id: 'iti-' + Date.now(),
+          time,
+          title,
+          mapQuery,
+          socialUrl,
+          note,
+          checked: false
+        });
+        showToast('已新增行程項目');
+      }
+      saveData();
+      renderItineraryList();
+      closeAddItineraryModal();
+    }
+
+    // ==================== 準備清單（5 人獨立） ====================
+    function renderChecklistOwnerTabs() {
+      const container = document.getElementById('checklist-owner-tabs');
+      if (!container) return;
+      container.innerHTML = appData.members.map((name, idx) => {
+        const key = String(idx);
+        const isActive = key === activeChecklistOwner;
+        const memberList = (appData.checklistsByMember && appData.checklistsByMember[key]) || {};
+        let total = 0, done = 0;
+        Object.values(memberList).forEach(arr => {
+          arr.forEach(item => { total++; if (item.checked) done++; });
+        });
+        return `
+          <button type="button" onclick="selectChecklistOwner('${key}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl text-xs font-bold transition border ${
+            isActive ? 'bg-matchaDark text-white border-matchaDark shadow-sm' : 'bg-cream text-cocoaLight border-blushMid hover:border-matchaDark'
+          }">
+            <i class="fa-solid fa-user text-[10px]"></i>
+            <span>${escapeHtml(name)}</span>
+            <span class="text-[10px] px-1.5 rounded-full ${isActive ? 'bg-white/25 text-white' : 'bg-white text-cocoaLight'}">${done}/${total}</span>
+          </button>`;
+      }).join('');
+    }
+
+    function selectChecklistOwner(ownerKey) {
+      activeChecklistOwner = ownerKey;
+      renderChecklistOwnerTabs();
+      renderChecklists();
+    }
+
+    function renderChecklists() {
+      const container = document.getElementById('checklist-categories');
+      const memberIdx = parseInt(activeChecklistOwner, 10) || 0;
+      const memberName = appData.members[memberIdx] || `成員${memberIdx + 1}`;
+      const activeList = (appData.checklistsByMember && appData.checklistsByMember[activeChecklistOwner]) || createDefaultMemberChecklist();
+      let total = 0, done = 0;
+
+      container.innerHTML = Object.keys(activeList).map(cat => {
+        const items = activeList[cat];
+        const catDone = items.filter(i => i.checked).length;
+        total += items.length; done += catDone;
+        const catPct = items.length ? Math.round((catDone / items.length) * 100) : 0;
+        return `
+          <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-blushMid space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-cocoa">${escapeHtml(cat)}</h3>
+              <span class="text-xs font-bold text-cocoa bg-matcha/70 px-2.5 py-0.5 rounded-full">${catDone}/${items.length}</span>
+            </div>
+            <div class="h-1.5 bg-creamDark rounded-full overflow-hidden">
+              <div class="h-full bg-matchaDark rounded-full transition-all duration-300" style="width: ${catPct}%;"></div>
+            </div>
+            <div class="space-y-2 pt-1">
+              ${items.length === 0 ? `<p class="text-xs text-cocoaLight/70 bg-cream/60 rounded-2xl p-3 text-center">尚無項目</p>` : items.map(item => `
+                <div class="flex items-center justify-between gap-2 bg-cream/85 rounded-2xl px-3.5 py-2.5 min-w-0">
+                  <label class="flex items-center gap-3 cursor-pointer flex-1 min-w-0">
+                    <input type="checkbox" class="matcha-check sr-only" ${item.checked ? 'checked' : ''} onchange="toggleChecklistItem('${cat}', '${item.id}')" />
+                    <div class="matcha-box w-5 h-5 rounded-md border-2 border-blushMid bg-white flex items-center justify-center shrink-0 transition">
+                      <i class="fa-solid fa-check text-[10px] text-cocoa opacity-0 scale-50 transition-all"></i>
+                    </div>
+                    <span class="text-sm break-words ${item.checked ? 'line-through text-cocoaLight' : 'text-cocoa font-medium'}">${escapeHtml(item.text)}</span>
+                  </label>
+                  <button onclick="deleteChecklistItem('${cat}', '${item.id}')" class="text-cocoaLight/50 hover:text-roseDark p-1 shrink-0">
+                    <i class="fa-solid fa-xmark text-xs"></i>
+                  </button>
+                </div>`).join('')}
+            </div>
+          </div>`;
+      }).join('');
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('checklist-total-pct').textContent = `${pct}%`;
+      document.getElementById('checklist-total-count').textContent = `${done}/${total} 完成`;
+      document.getElementById('checklist-owner-label').textContent = `${memberName} 的準備進度`;
+      document.getElementById('checklist-owner-pct-small').textContent = `${pct}%`;
+      document.getElementById('checklist-total-bar').style.width = `${pct}%`;
+    }
+
+    function toggleChecklistItem(cat, id) {
+      const activeList = appData.checklistsByMember[activeChecklistOwner];
+      if (!activeList || !activeList[cat]) return;
+      const item = activeList[cat].find(i => i.id === id);
+      if (item) {
+        item.checked = !item.checked;
+        saveData();
+        renderChecklistOwnerTabs();
+        renderChecklists();
+      }
+    }
+    function addChecklistItem(e) {
+      e.preventDefault();
+      const cat = document.getElementById('new-check-category').value;
+      const text = document.getElementById('new-check-text').value.trim();
+      if (!text) return;
+      const activeList = appData.checklistsByMember[activeChecklistOwner];
+      if (!activeList[cat]) activeList[cat] = [];
+      activeList[cat].push({ id: 'chk-' + Date.now(), text, checked: false });
+      saveData();
+      renderChecklistOwnerTabs();
+      renderChecklists();
+      document.getElementById('new-check-text').value = '';
+      showToast('已加入準備清單');
+    }
+    function deleteChecklistItem(cat, id) {
+      const activeList = appData.checklistsByMember[activeChecklistOwner];
+      if (!activeList || !activeList[cat]) return;
+      activeList[cat] = activeList[cat].filter(i => i.id !== id);
+      saveData();
+      renderChecklistOwnerTabs();
+      renderChecklists();
+    }
+
+    // ==================== 購物清單（6 份獨立清單） ====================
+    function getShopOwnerLabel(ownerKey) {
+      if (ownerKey === 'shared') return '共用要買的';
+      const idx = parseInt(ownerKey, 10);
+      return appData.members[idx] || `成員${idx + 1}`;
+    }
+
+    function renderShopOwnerTabs() {
+      const owners = [
+        { key: 'shared', label: '共用要買的', icon: 'fa-users' },
+        ...appData.members.map((name, idx) => ({ key: String(idx), label: name, icon: 'fa-user' }))
+      ];
+      document.getElementById('shop-owner-tabs').innerHTML = owners.map(o => {
+        const isActive = o.key === activeShopOwner;
+        const count = appData.shopping.filter(item => String(item.owner) === o.key).length;
+        return `
+          <button type="button" onclick="selectShopOwner('${o.key}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl text-xs font-bold transition border ${
+            isActive ? 'bg-roseDust text-white border-roseDust shadow-sm' : 'bg-cream text-cocoaLight border-blushMid hover:border-roseDust'
+          }">
+            <i class="fa-solid ${o.icon} text-[10px]"></i>
+            <span>${escapeHtml(o.label)}</span>
+            <span class="text-[10px] px-1.5 rounded-full ${isActive ? 'bg-white/25 text-white' : 'bg-white text-cocoaLight'}">${count}</span>
+          </button>`;
+      }).join('');
+    }
+
+    function selectShopOwner(ownerKey) {
+      activeShopOwner = ownerKey; activeShopFilter = '全部';
+      renderShopOwnerTabs(); renderShopFilters(); renderShoppingList();
+    }
+
+    function renderShopFilters() {
+      const allCats = ['全部', ...(appData.shopCategories || DEFAULT_SHOP_CATEGORIES)];
+      document.getElementById('shop-filter-bar').innerHTML = allCats.map(cat => `
+        <button type="button" onclick="selectShopFilter('${escapeHtml(cat)}')" class="px-3 py-1 rounded-full text-xs font-bold transition border ${
+          cat === activeShopFilter ? 'bg-roseDust text-white border-roseDust shadow-sm' : 'bg-white text-cocoaLight border-blushMid hover:border-roseDust'
+        }">${escapeHtml(cat)}</button>`).join('');
+    }
+
+    function selectShopFilter(cat) { activeShopFilter = cat; renderShopFilters(); renderShoppingList(); }
+    function toggleAddCategoryBox() {
+      const box = document.getElementById('add-cat-box');
+      box.classList.toggle('hidden');
+      if (!box.classList.contains('hidden')) document.getElementById('new-shop-cat-name').focus();
+    }
+    function submitNewShopCategory() {
+      const input = document.getElementById('new-shop-cat-name');
+      const name = input.value.trim();
+      if (!name) return;
+      if (appData.shopCategories.includes(name)) return showToast('此類別已存在', 'fa-circle-exclamation');
+      appData.shopCategories.push(name);
+      saveData(); input.value = '';
+      document.getElementById('add-cat-box').classList.add('hidden');
+      renderShopFilters(); showToast(`已新增類別「${name}」`);
+    }
+
+    function openManageCategoriesModal() {
+      renderManageCategoriesList();
+      const m = document.getElementById('modal-manage-cats');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function closeManageCategoriesModal() {
+      const m = document.getElementById('modal-manage-cats');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function renderManageCategoriesList() {
+      const cats = appData.shopCategories || DEFAULT_SHOP_CATEGORIES;
+      document.getElementById('manage-cats-list').innerHTML = cats.map((cat, idx) => `
+        <div class="flex items-center gap-2 bg-cream rounded-2xl p-2 border border-blushMid">
+          <input type="text" value="${escapeHtml(cat)}" onchange="renameShopCategory(${idx}, this.value)"
+            class="flex-1 min-w-0 bg-white border border-blushMid rounded-xl px-3 py-1.5 text-xs font-bold text-cocoa outline-none focus:border-roseDust" />
+          <button type="button" onclick="deleteShopCategory(${idx})" class="text-cocoaLight/60 hover:text-roseDark p-1.5 shrink-0" title="刪除類別">
+            <i class="fa-regular fa-trash-can text-xs"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function renameShopCategory(idx, newNameRaw) {
+      const newName = newNameRaw.trim();
+      const oldName = appData.shopCategories[idx];
+      if (!newName || newName === oldName) return;
+      if (appData.shopCategories.includes(newName)) {
+        showToast('此類別名稱已存在', 'fa-circle-exclamation');
+        renderManageCategoriesList();
+        return;
+      }
+      appData.shopCategories[idx] = newName;
+      appData.shopping.forEach(item => {
+        if (item.category === oldName) item.category = newName;
+      });
+      if (activeShopFilter === oldName) activeShopFilter = newName;
+      saveData();
+      renderShopFilters();
+      renderShoppingList();
+      renderManageCategoriesList();
+      showToast(`已將「${oldName}」改為「${newName}」`);
+    }
+
+    function deleteShopCategory(idx) {
+      if (appData.shopCategories.length <= 1) {
+        return showToast('至少需要保留一個類別', 'fa-circle-exclamation');
+      }
+      const targetCat = appData.shopCategories[idx];
+      appData.shopCategories.splice(idx, 1);
+      const fallback = appData.shopCategories.includes('尚未分類') ? '尚未分類' : appData.shopCategories[0];
+      appData.shopping.forEach(item => {
+        if (item.category === targetCat) item.category = fallback;
+      });
+      if (activeShopFilter === targetCat) activeShopFilter = '全部';
+      saveData();
+      renderShopFilters();
+      renderShoppingList();
+      renderManageCategoriesList();
+      showToast(`已刪除類別「${targetCat}」`);
+    }
+
+    function renderShoppingList() {
+      const ownerItems = appData.shopping.filter(item => String(item.owner) === activeShopOwner);
+      const doneCount = ownerItems.filter(i => i.checked).length;
+      const totalCount = ownerItems.length;
+      document.getElementById('shop-progress-label').textContent = `${getShopOwnerLabel(activeShopOwner)} 的購物進度`;
+      document.getElementById('shop-progress-text').textContent = `${doneCount} / ${totalCount} 已買到`;
+      document.getElementById('shop-progress-bar').style.width = `${totalCount ? Math.round((doneCount / totalCount) * 100) : 0}%`;
+
+      const filtered = activeShopFilter === '全部' ? ownerItems : ownerItems.filter(item => item.category === activeShopFilter);
+      const container = document.getElementById('shopping-list-container');
+      if (!filtered.length) {
+        container.innerHTML = `<div class="bg-white rounded-3xl p-8 text-center text-xs text-cocoaLight border border-blushMid shadow-card">目前沒有購物項目，點右上角「+ 新增商品」開始記錄吧 ✨</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => `
+        <div class="bg-white rounded-3xl p-4 shadow-card border ${item.checked ? 'border-matchaDark/40 bg-matcha/15' : 'border-blushMid'} flex items-start justify-between gap-3 min-w-0 transition">
+          <div class="flex items-start gap-3 flex-1 min-w-0">
+            <label class="cursor-pointer mt-0.5 shrink-0">
+              <input type="checkbox" class="matcha-check sr-only" ${item.checked ? 'checked' : ''} onchange="toggleShoppingItem('${item.id}')" />
+              <div class="matcha-box w-5 h-5 rounded-md border-2 border-blushMid bg-white flex items-center justify-center transition">
+                <i class="fa-solid fa-check text-[10px] text-cocoa opacity-0 scale-50 transition-all"></i>
+              </div>
+            </label>
+            <div class="flex-1 min-w-0 space-y-1.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <p class="text-sm sm:text-base break-words ${item.checked ? 'line-through text-cocoaLight' : 'text-cocoa font-bold'}">${escapeHtml(item.text)}</p>
+                <span class="inline-block text-[10px] font-bold bg-blush text-roseDark px-2 py-0.5 rounded-full shrink-0">${escapeHtml(item.category)}</span>
+              </div>
+              ${item.note ? `<p class="text-xs text-cocoaLight break-words">${escapeHtml(item.note)}</p>` : ''}
+              ${(item.url || item.photo) ? `
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  ${item.url ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 bg-cream hover:bg-blush text-roseDark border border-blushMid text-[11px] font-bold px-2.5 py-1 rounded-xl transition">🔗 商品連結</a>` : ''}
+                  ${item.photo ? `<button type="button" onclick="openLightbox('${item.photo}', '${escapeHtml(item.text)}')" class="inline-flex items-center gap-1.5 bg-cream hover:bg-blush border border-blushMid rounded-xl p-1 pr-2.5 transition"><img src="${item.photo}" alt="${escapeHtml(item.text)}" class="w-9 h-9 object-cover rounded-lg border border-white shadow-sm" /><span class="text-[11px] font-bold text-cocoaLight"><i class="fa-solid fa-magnifying-glass-plus mr-0.5"></i>放大</span></button>` : ''}
+                </div>` : ''}
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center gap-1 shrink-0">
+            <button type="button" onclick="openShopModal('${item.id}')" class="text-cocoaLight/60 hover:text-roseDark p-1.5 transition" title="編輯"><i class="fa-regular fa-pen-to-square text-xs"></i></button>
+            <button type="button" onclick="deleteShoppingItem('${item.id}')" class="text-cocoaLight/50 hover:text-roseDark p-1.5 transition" title="刪除"><i class="fa-regular fa-trash-can text-xs"></i></button>
+          </div>
+        </div>`).join('');
+    }
+
+    function openShopModal(editId = '') {
+      const ownerSelect = document.getElementById('shop-input-owner');
+      ownerSelect.innerHTML = [`<option value="shared">共用要買的</option>`, ...appData.members.map((name, idx) => `<option value="${idx}">${escapeHtml(name)}</option>`)].join('');
+      const catSelect = document.getElementById('shop-input-cat');
+      const cats = appData.shopCategories || DEFAULT_SHOP_CATEGORIES;
+      catSelect.innerHTML = cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+
+      document.getElementById('shop-edit-id').value = editId;
+      document.getElementById('shop-input-photo').value = '';
+      if (editId) {
+        const item = appData.shopping.find(i => i.id === editId);
+        if (!item) return;
+        document.getElementById('shop-modal-title').innerHTML = '<i class="fa-regular fa-pen-to-square text-roseDust mr-1.5"></i>編輯購物商品';
+        document.getElementById('shop-input-name').value = item.text || '';
+        ownerSelect.value = String(item.owner);
+        catSelect.value = cats.includes(item.category) ? item.category : cats[0];
+        document.getElementById('shop-input-url').value = item.url || '';
+        document.getElementById('shop-input-note').value = item.note || '';
+        pendingShopPhoto = item.photo || '';
+      } else {
+        document.getElementById('shop-modal-title').innerHTML = '<i class="fa-solid fa-bag-shopping text-roseDust mr-1.5"></i>新增購物商品';
+        document.getElementById('shop-input-name').value = '';
+        ownerSelect.value = activeShopOwner;
+        catSelect.value = activeShopFilter !== '全部' && cats.includes(activeShopFilter) ? activeShopFilter : cats[0];
+        document.getElementById('shop-input-url').value = '';
+        document.getElementById('shop-input-note').value = '';
+        pendingShopPhoto = '';
+      }
+
+      if (pendingShopPhoto) {
+        document.getElementById('shop-photo-preview').src = pendingShopPhoto;
+        document.getElementById('shop-photo-preview-wrap').classList.remove('hidden');
+      } else {
+        document.getElementById('shop-photo-preview-wrap').classList.add('hidden');
+      }
+      const m = document.getElementById('modal-shop-item');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function closeShopModal() {
+      const m = document.getElementById('modal-shop-item');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function handleShopPhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const MAX_WIDTH = 640;
+          let width = img.width, height = img.height;
+          if (width > MAX_WIDTH) { height = Math.round((height * MAX_WIDTH) / width); width = MAX_WIDTH; }
+          const canvas = document.createElement('canvas');
+          canvas.width = width; canvas.height = height;
+          canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+          pendingShopPhoto = canvas.toDataURL('image/jpeg', 0.72);
+          document.getElementById('shop-photo-preview').src = pendingShopPhoto;
+          document.getElementById('shop-photo-preview-wrap').classList.remove('hidden');
+          showToast('照片已壓縮準備好！');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearShopPhotoPreview() {
+      pendingShopPhoto = '';
+      document.getElementById('shop-input-photo').value = '';
+      document.getElementById('shop-photo-preview-wrap').classList.add('hidden');
+    }
+
+    function submitShopItemForm(e) {
+      e.preventDefault();
+      const editId = document.getElementById('shop-edit-id').value;
+      const text = document.getElementById('shop-input-name').value.trim();
+      const owner = document.getElementById('shop-input-owner').value;
+      const category = document.getElementById('shop-input-cat').value;
+      const url = document.getElementById('shop-input-url').value.trim();
+      const note = document.getElementById('shop-input-note').value.trim();
+      if (!text) return;
+
+      if (editId) {
+        const item = appData.shopping.find(i => i.id === editId);
+        if (item) { item.text = text; item.owner = owner; item.category = category; item.url = url; item.note = note; item.photo = pendingShopPhoto; }
+        showToast('已更新商品資訊');
+      } else {
+        appData.shopping.unshift({ id: 'shop-' + Date.now(), owner, category, text, url, note, photo: pendingShopPhoto, checked: false });
+        showToast('已加入購物清單');
+      }
+      activeShopOwner = owner; saveData(); renderShopOwnerTabs(); renderShoppingList(); closeShopModal();
+    }
+
+    function toggleShoppingItem(id) {
+      const item = appData.shopping.find(i => i.id === id);
+      if (item) { item.checked = !item.checked; saveData(); renderShoppingList(); if (item.checked) showToast('已買到！'); }
+    }
+    function deleteShoppingItem(id) {
+      appData.shopping = appData.shopping.filter(i => i.id !== id);
+      saveData(); renderShopOwnerTabs(); renderShoppingList(); showToast('已刪除商品');
+    }
+
+    function openLightbox(src, caption) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = caption || '';
+      const lb = document.getElementById('modal-lightbox');
+      lb.classList.remove('hidden'); lb.classList.add('flex');
+    }
+    function closeLightbox() {
+      const lb = document.getElementById('modal-lightbox');
+      lb.classList.add('hidden'); lb.classList.remove('flex');
+    }
+
+    // ==================== 5人分帳 ====================
+    function toggleAllParticipants() {
+      const checks = Array.from(document.querySelectorAll('.exp-part-check'));
+      const allChecked = checks.every(c => c.checked);
+      checks.forEach(c => { c.checked = !allChecked; });
+    }
+
+    function addExpense(e) {
+      e.preventDefault();
+      const title = document.getElementById('exp-title').value.trim();
+      const amount = parseFloat(document.getElementById('exp-amount').value);
+      const currency = document.getElementById('exp-currency').value;
+      const payerIndex = parseInt(document.getElementById('exp-payer').value, 10);
+      const paymentMethod = document.getElementById('exp-payment').value || '刷卡';
+      const participants = Array.from(document.querySelectorAll('.exp-part-check:checked')).map(c => parseInt(c.value, 10));
+      if (!title || isNaN(amount) || amount <= 0) return;
+      if (!participants.length) return showToast('請至少勾選一位分攤成員', 'fa-circle-exclamation');
+      appData.expenses.unshift({ id: 'exp-' + Date.now(), title, amount, currency, payerIndex, paymentMethod, participants });
+      saveData(); renderExpenses(); e.target.reset();
+      document.querySelectorAll('.exp-part-check').forEach(c => c.checked = true);
+      showToast('已加入消費紀錄');
+    }
+
+    function deleteExpense(id) {
+      appData.expenses = appData.expenses.filter(e => e.id !== id);
+      saveData(); renderExpenses();
+    }
+
+    function renderExpenses() {
+      const rate = appData.twdPer1000Krw || 24.7;
+      document.getElementById('exp-rate-input').value = rate;
+      const net = [0, 0, 0, 0, 0];
+      let totalTwd = 0;
+
+      appData.expenses.forEach(exp => {
+        const twd = exp.currency === 'KRW' ? (exp.amount / 1000) * rate : exp.amount;
+        totalTwd += twd;
+        const parts = (exp.participants && exp.participants.length) ? exp.participants : [0, 1, 2, 3, 4];
+        const share = twd / parts.length;
+        if (net[exp.payerIndex] !== undefined) net[exp.payerIndex] += twd;
+        parts.forEach(pIdx => { if (net[pIdx] !== undefined) net[pIdx] -= share; });
+      });
+
+      document.getElementById('exp-total-twd').textContent = `$${Math.round(totalTwd).toLocaleString()}`;
+      document.getElementById('exp-total-krw').textContent = `≈ ₩${Math.round((totalTwd / rate) * 1000).toLocaleString()}`;
+      document.getElementById('exp-avg-twd').textContent = `$${Math.round(totalTwd / 5).toLocaleString()}`;
+
+      document.getElementById('member-balances-list').innerHTML = appData.members.map((name, idx) => {
+        const b = Math.round(net[idx]);
+        const cls = b > 0 ? 'bg-matcha/40 text-cocoa border-matchaDark/30' : (b < 0 ? 'bg-blush text-roseDark border-roseDust/40' : 'bg-cream text-cocoaLight border-creamDark');
+        const label = b > 0 ? `應收 $${b.toLocaleString()}` : (b < 0 ? `應付 $${Math.abs(b).toLocaleString()}` : '已結清');
+        return `<div class="rounded-xl px-3 py-2 border ${cls} flex flex-col min-w-0"><span class="text-[11px] font-bold truncate">${escapeHtml(name)}</span><span class="text-xs font-bold mt-0.5">${label}</span></div>`;
+      }).join('');
+
+      const debtors = net.map((bal, idx) => ({ name: appData.members[idx], bal })).filter(x => x.bal < -1).sort((a, b) => a.bal - b.bal);
+      const creditors = net.map((bal, idx) => ({ name: appData.members[idx], bal })).filter(x => x.bal > 1).sort((a, b) => b.bal - a.bal);
+      const transfers = [];
+      let i = 0, j = 0;
+      while (i < debtors.length && j < creditors.length) {
+        const amt = Math.min(-debtors[i].bal, creditors[j].bal);
+        if (amt >= 1) transfers.push({ from: debtors[i].name, to: creditors[j].name, amt: Math.round(amt) });
+        debtors[i].bal += amt; creditors[j].bal -= amt;
+        if (debtors[i].bal > -1) i++;
+        if (creditors[j].bal < 1) j++;
+      }
+
+      document.getElementById('settlement-list').innerHTML = !transfers.length
+        ? `<div class="bg-cream rounded-xl p-3 text-cocoaLight text-center">目前大家都已結清 ✨</div>`
+        : transfers.map(t => `<div class="flex flex-wrap items-center justify-between gap-2 bg-cream rounded-xl px-3.5 py-2 border border-creamDark"><span><strong class="text-cocoa">${escapeHtml(t.from)}</strong> <i class="fa-solid fa-arrow-right text-roseDust mx-1"></i> <strong class="text-cocoa">${escapeHtml(t.to)}</strong></span><span class="font-bold text-roseDark">轉 $${t.amt.toLocaleString()}</span></div>`).join('');
+
+      document.getElementById('expense-list').innerHTML = !appData.expenses.length
+        ? `<p class="text-xs text-cocoaLight text-center py-4">尚未新增任何消費紀錄</p>`
+        : appData.expenses.map(exp => {
+            const twdVal = Math.round(exp.currency === 'KRW' ? (exp.amount / 1000) * rate : exp.amount);
+            const origStr = exp.currency === 'KRW' ? `₩${exp.amount.toLocaleString()}` : `$${exp.amount.toLocaleString()}`;
+            const payerName = appData.members[exp.payerIndex] || '成員';
+            const payMethod = exp.paymentMethod || '刷卡';
+            const payBadge = payMethod === '現金'
+              ? '<span class="bg-amber-100 text-amber-800 px-2 py-0.5 rounded-md font-semibold ml-1">💵 現金</span>'
+              : '<span class="bg-blush text-roseDark px-2 py-0.5 rounded-md font-semibold ml-1">💳 刷卡</span>';
+            const parts = (exp.participants && exp.participants.length) ? exp.participants : [0, 1, 2, 3, 4];
+            return `
+              <div class="flex flex-wrap items-center justify-between gap-2 bg-cream/70 rounded-2xl px-4 py-3 border border-blushMid">
+                <div class="min-w-0">
+                  <p class="text-sm font-bold text-cocoa break-words">${escapeHtml(exp.title)}</p>
+                  <p class="text-[11px] text-cocoaLight mt-0.5 flex flex-wrap items-center gap-y-1"><span class="bg-white px-2 py-0.5 rounded-md border border-blushMid font-semibold text-cocoa mr-1">${escapeHtml(payerName)}</span>墊付 · ${parts.length}人分攤${payBadge}</p>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <div class="text-right">
+                    <p class="text-sm font-bold text-cocoa">${origStr}</p>
+                    ${exp.currency === 'KRW' ? `<p class="text-[10px] text-cocoaLight">≈ $${twdVal.toLocaleString()} TWD</p>` : ''}
+                  </div>
+                  <button onclick="deleteExpense('${exp.id}')" class="text-cocoaLight/50 hover:text-roseDark p-1"><i class="fa-regular fa-trash-can text-xs"></i></button>
+                </div>
+              </div>`;
+          }).join('');
+    }
+
+    // ==================== 重置與初始化 ====================
+    function openResetModal() { const m = document.getElementById('modal-reset'); m.classList.remove('hidden'); m.classList.add('flex'); }
+    function closeResetModal() { const m = document.getElementById('modal-reset'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function confirmResetData() {
+      localStorage.removeItem(STORAGE_KEY);
+      appData = JSON.parse(JSON.stringify(defaultData));
+      saveData(); initApp(); closeResetModal(); showToast('已重置回預設原檔內容');
+    }
+
+    function initApp() {
+      updateCountdown();
+      renderMembers();
+      renderDaySelector();
+      renderItineraryList();
+      renderChecklistOwnerTabs();
+      renderChecklists();
+      renderShopOwnerTabs();
+      renderShopFilters();
+      renderShoppingList();
+      renderExpenses();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
